@@ -16,8 +16,8 @@ function TrelloHeader () {
             </div>
 
             <div className='flex pl-32 gap-3'>
-                <Search className='w-4 h-4 absolute top-2 '/>
-                <input placeholder='search' className='border border-gray-400 rounded-sm pl-6 w-150 ' />
+                <Search className='w-4 h-4 absolute top-3 '/>
+                <textarea  className='border border-gray-400 rounded-sm pl-6 mt-1 w-150 h-10 ' />
                 <button className='bg-[#669DF1] px-4 py-1 rounded-md text-black'>Create</button>
             </div>
 

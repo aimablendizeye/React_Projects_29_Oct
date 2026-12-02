@@ -2,16 +2,16 @@
 
 
 
-function OnClick ({isVisible}) {
- if(!isVisible) return null;
+function OnClick () {
+ 
 
   return (
     <div>
-        <p>This is what I was hiding from you !</p>
-        <p>Did you find me?</p>
+        <p>Yeah Am here ! you waited too long ? </p>
     </div>
   )
  
 }
 
 export default OnClick;
+

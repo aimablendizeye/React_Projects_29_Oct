@@ -52,7 +52,7 @@ function handleAdd() {
       className=" appearance-none border-2 border-white w-0 opacity-0  group-hover:w-4 group-hover:h-4 rounded-full  group-hover:opacity-100 group-hover:mr-2 transition-all duration-200  checked:border-green-500"
     />
     
-    <span className=" min-w-0 whitespace-pre-wrap break-words">{card}</span>
+    <span className=" min-w-0 whitespace-pre-wrap wrap-break-words">{card}</span>
   </div>
 ))}
 

@@ -9,13 +9,14 @@ import TrelloHeader from "./TrelloHeader"
 import TrelloSection from "./TrelloSection"
 import TrelloFooter from "./TrelloFooter"
 import Board from './Board'
+import { BirthDay } from "./BirthDay"
 
 
 function App() {
-   const [showBoard, setShowBoard] = useState(false)
+  // const [showBoard, setShowBoard] = useState(false)
 
   return  (
-    <>
+    <BirthDay/>)
     {/* <div className="bg-[#1F1F21] text-white min-h-screen">
      
      <TrelloHeader/>
@@ -25,13 +26,11 @@ function App() {
         <TrelloSection onFeatureClick={() => setShowBoard(true)} />
       )}
   
-     <TrelloFooter/>
+     <TrelloFooter/> */}
     
-    </div> */}
-
     
    
-   <TodolistApp/> 
+   {/* <TodolistApp/>  */}
      
     
     {/* <div className="min-h-screen bg-[radial-gradient(ellipse_at_center,#1e3a8a_0%,#090d16_55%,#040609_100%)] text-white">
@@ -53,9 +52,9 @@ function App() {
       <Student name = "Byiringiro" address = "Nyabihu" isStudent={false}/> */}
       
     
-     </>
    
-   )
+   
+   
 }
 
 export default App
