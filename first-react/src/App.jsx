@@ -10,13 +10,16 @@ import TrelloSection from "./TrelloSection"
 import TrelloFooter from "./TrelloFooter"
 import Board from './Board'
 import { BirthDay } from "./BirthDay"
+import Counter from "./Counter"
 
 
 function App() {
   // const [showBoard, setShowBoard] = useState(false)
 
   return  (
-    <BirthDay/>)
+    // <BirthDay/>
+    <Counter/>
+  )
     {/* <div className="bg-[#1F1F21] text-white min-h-screen">
      
      <TrelloHeader/>
