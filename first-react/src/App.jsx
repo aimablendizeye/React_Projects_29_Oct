@@ -10,7 +10,9 @@ import TrelloSection from "./TrelloSection"
 import TrelloFooter from "./TrelloFooter"
 import Board from './Board'
 import { BirthDay } from "./BirthDay"
-import Counter from "./Counter"
+import Counter1 from "./Counter1"
+import Matchnames2 from "./Matchnames2"
+import StudentList from "./StudentList"
 
 
 function App() {
@@ -18,7 +20,7 @@ function App() {
 
   return  (
     // <BirthDay/>
-    <Counter/>
+    <StudentList/>
   )
     {/* <div className="bg-[#1F1F21] text-white min-h-screen">
      
