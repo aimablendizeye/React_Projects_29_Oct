@@ -13,6 +13,7 @@ import { BirthDay } from "./BirthDay"
 import Counter1 from "./Counter1"
 import Matchnames2 from "./Matchnames2"
 import StudentList from "./StudentList"
+import BirthDay4 from "./BirthyDay4"
 
 
 function App() {
@@ -20,7 +21,7 @@ function App() {
 
   return  (
     // <BirthDay/>
-    <StudentList/>
+    <BirthDay4/>
   )
     {/* <div className="bg-[#1F1F21] text-white min-h-screen">
      
