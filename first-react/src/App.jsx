@@ -14,14 +14,18 @@ import Counter1 from "./Counter1"
 import Matchnames2 from "./Matchnames2"
 import StudentList from "./StudentList"
 import BirthDay4 from "./BirthyDay4"
+import Greeting from "./Greeting"
+import Counter from "./Counter" 
+import Challenge7 from "./Challenge7"
 
 
-function App() {
-  // const [showBoard, setShowBoard] = useState(false)
+ export default function App() {
 
   return  (
-    // <BirthDay/>
-    <BirthDay4/>
+    <div>
+         <Challenge7 />
+    </div>
+    
   )
     {/* <div className="bg-[#1F1F21] text-white min-h-screen">
      
@@ -63,4 +67,4 @@ function App() {
    
 }
 
-export default App
+
