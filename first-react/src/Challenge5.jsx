@@ -15,6 +15,7 @@ export default function Challenge5() {
       <input value={now} onChange={handleChange} placeholder="Type here" />
       <p>Now: {now}</p>
       <p>Changed from: {before || "-"}</p>
+      
     </div>
   );
 }
