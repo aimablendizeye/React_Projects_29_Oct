@@ -18,13 +18,14 @@ import Greeting from "./Greeting"
 import Counter from "./Counter" 
 import Challenge7 from "./Challenge7"
 import Day1 from "./Day1"
+import Day2 from "./Day2"
 
 
  export default function App() {
 
   return  (
     <div>
-         <Day1/>
+         <Day2/>
     </div>
     
   )
