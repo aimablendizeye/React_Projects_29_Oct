@@ -90,67 +90,89 @@
 
 import { useState } from "react";
 
+const emptyProfile = {
+  firstName: "",
+  lastName: "",
+  age: "",
+  email: "",
+};
 
-export default function Day1 () {
-    const [first,setFirst] = useState("")
-    const [last,setLast] = useState("")
-    const [age,setAge] = useState(0)
-    const [email,setEmail] = useState("")
-    const [fullName, setFullName] = useState('')
+export default function Day1() {
+  const [profile, setProfile] = useState(emptyProfile);
+  const [saved, setSaved] = useState(null);
+
+  // One handler for all inputs: copy the old object, change only one field
+  function handleChange(e) {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+  }
+
+  function handleReset() {
+    setProfile(emptyProfile);
+  }
+
+  function handleSave() {
+    setSaved(profile);
     
+  }
 
+  // Derived values (no extra state needed)
+  const fullName = `${profile.firstName} ${profile.lastName}`.trim();
+  const isAdult = profile.age !== "" && Number(profile.age) >= 18;
 
-    function handleFirst (e) {
-        setFirst (e.target.value)
-    }
-    function handleLast (e) {
-        setLast (e.target.value)
-    }
-    function handleAge (e) {
-        setAge (e.target.value)
-    }
-    function handleEmail (e) {
-        setEmail (e.target.value)
-    }
+  const lastSaved = saved || emptyProfile;
+  const hasChanged = JSON.stringify(profile) !== JSON.stringify(lastSaved);
 
-    function handleFullName () {
-
-        setFullName (`${first}  ${last}` )
-    }
-
-    function handleReset () {
-        setFirst("")
-        setLast ("")
-        setAge(0)
-        setEmail ("")
-    }
-
-    return (
-    <>
-     <div className="flex flex-col gap-2 w-fit">
-              <input type="text" placeholder="FirstName" value={first} onChange={handleFirst} />
-              <input type="text" placeholder="lastName" value={last} onChange={handleLast} />
-              <input type="number" placeholder="age" value={age} onChange={handleAge} />
-              <input type="text" placeholder="Email" value={email} onChange={handleEmail} />
-
-            <div className="flex gap-3">
-                     <button className="bg-orange-300 w-fit rounded py-1 px-2" onClick={handleFullName}>submit</button>
-
-                    <button className="bg-red-300 w-fit rounded py-1 px-2" onClick={handleReset}>Reset</button>
-
-            </div>
-            
-         
-
-    </div>
-
+  return (
     <div>
-        <p>FullName : {fullName}</p>
-        <p>Status :{age >=18 ? "Adult" : "Young"}</p>
-    </div>
+      <input
+        name="firstName"
+        value={profile.firstName}
+        onChange={handleChange}
+        placeholder="First name"
+      />
+      <input
+        name="lastName"
+        value={profile.lastName}
+        onChange={handleChange}
+        placeholder="Last name"
+      />
+      <input
+        name="age"
+        type="number"
+        value={profile.age}
+        onChange={handleChange}
+        placeholder="Age"
+      />
+      <input
+        name="email"
+        type="email"
+        value={profile.email}
+        onChange={handleChange}
+        placeholder="Email"
+      />
 
-   </>
-       
-       
-    )
+      <p>Full name: {fullName || "-"}</p>
+      <p>Adult: {profile.age === "" ? "-" : isAdult ? "Yes" : "No"}</p>
+
+      <div className="flex gap-3">
+         <button onClick={handleReset}>Reset</button>
+         <button onClick={handleSave} disabled={!hasChanged}>
+         Save
+      </button>
+
+      </div>
+
+     
+
+      {saved && (
+        <div>
+          <h3>Saved profile</h3>
+          <p>First name: {saved.firstName}</p>
+          <p>Last name: {saved.lastName}</p>
+          <p>Age: {saved.age}</p>
+          <p>Email: {saved.email}</p>
+        </div>
+      )}
+    </div>
+  );
 }
