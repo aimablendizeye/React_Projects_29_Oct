@@ -10,7 +10,7 @@
   
 //     function handleKey (e) {
 //         if (e.key === "Enter") {
-//             // e.preventDefault()
+//              e.preventDefault()
 //              setCount((c) => c + 1)
    
 //         }
