@@ -107,6 +107,7 @@
 
 
 // Day 2 challenge 2
+
 import { useState } from "react";
 
 const PRODUCTS = [
