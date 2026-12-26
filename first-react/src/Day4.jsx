@@ -210,44 +210,60 @@
 
 // Day 4 challenge 2   : Nested click handling 
 
- 
-import {Heart,Trash} from 'lucide-react'
+
+import {Heart,Trash, RotateCcw} from 'lucide-react'
 import DisplayCard from './DisplayCard'
 
-
-
-
-// import {useState, useEffect} from 'react'
+import {useState} from 'react'
 
 export default function Day4 () {
 
-    // const[remove,setRemove] = useState([])
-    // const[select,setSelect] = useState (false)
-    // const[favorite , setFavorite] = useState (false)
+    const[favorite,setFavorite] = useState(false)
+    const [isDeleted, setIsDeleted] = useState(false)
+  
+    function handleFavorite () {
+        setFavorite (prev => !prev)
+    }
+
+       function handleDelete() {
+        setIsDeleted(true)
+    }
+
+    function handleRestore() {
+        setIsDeleted(false)
+    }
+
+       if (isDeleted) {
+        return (
+            <div className='flex justify-center mt-60'>
+                <button onClick={handleRestore} className='flex gap-2 bg-green-400 p-2 rounded hover:bg-green-600'>
+                    <RotateCcw />
+                    Restore card
+                </button>
+            </div>
+        )
+    }
 
     return (
-        <div className='flex flex-col gap-2 justify-center items-center mt-60 ml-120 shadow-sm bg-gray-300 w-fit rounded p-4'>
+        <div className='flex flex-col gap-2 justify-center items-center mt-60 ml-120 shadow-sm bg-gray-300 w-fit rounded p-4' >
 
          <DisplayCard/>
           <div className='flex gap-30'>
 
-            <div className='flex gap-2'>
-            <Heart/>
+            <div className={`flex gap-2 bg-gray-400 w-fit p-1 rounded hover:bg-gray-500 ${favorite? "w-fit text-orange-600":""}`} onClick={handleFavorite}>
+            <Heart />
             <button>Favorite</button>
             </div>
 
-            <div className='flex gap-2'>
+            <div className='flex gap-2  bg-blue-400 w-fit p-1 rounded hover:bg-blue-600' onClick={handleDelete}>
                 <Trash/>
                 <button>Delete</button>
             </div>
 
           </div>
           
-           
-
         </div>
     )
-
 
 }
 

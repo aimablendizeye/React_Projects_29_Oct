@@ -52,9 +52,6 @@ import Day4 from "./Day4"
 
     </div> */}
     
-
-
-
      {/* <Card/>
      <Card/>
       */}
@@ -64,8 +61,6 @@ import Day4 from "./Day4"
       <Student name = "Byiringiro" address = "Nyabihu" isStudent={false}/> */}
       
     
-   
-   
    
 }
 
