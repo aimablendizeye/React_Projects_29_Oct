@@ -9,7 +9,6 @@ export default function Counter1 () {
         <div className="min-h-screen flex justify-center items-center">
             <button onClick={() => setCount (c => c + 1) } className='bg-orange-400 w-fit px-2 py-1'>{count}</button>
 
-            </>
         </div>
     )
 }

@@ -271,27 +271,27 @@
 
 // Day4 Challenge 3 
 
-import { useState } from "react";
-import {Palette} from "lucide-react"
+// import { useState } from "react";
+// import {Palette} from "lucide-react"
 
-export default function Day4(){
- const [mode,setMode] = useState (false)
+// export default function Day4(){
+//  const [mode,setMode] = useState (false)
 
 
- function handleMode () {
- setMode (prev => !prev)
- }
+//  function handleMode () {
+//  setMode (prev => !prev)
+//  }
 
- return (
-    <div className={`   ${mode? "bg-black text-white min-h-screen":"bg-white text-black min-h-screen"}`}>
-        <button onClick={handleMode}>
-            <Palette/>
-            Light 
-        </button>
-        <p>This the home page</p>
+//  return (
+//     <div className={`   ${mode? "bg-black text-white min-h-screen":"bg-white text-black min-h-screen"}`}>
+//         <button onClick={handleMode}>
+//             <Palette/>
+//             Light 
+//         </button>
+//         <p>This the home page</p>
 
-    </div>
- )
+//     </div>
+//  )
 
-}
+// }
 
