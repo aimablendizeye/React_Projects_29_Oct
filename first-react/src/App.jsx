@@ -17,16 +17,19 @@ import BirthDay4 from "./BirthyDay4"
 import Greeting from "./Greeting"
 import Counter from "./Counter" 
 import Challenge7 from "./Challenge7"
-import Day1 from "./Day1"
-import Day5 from "./Day5"
-import CounterDemo from "./CounterDemo"
+import Day2 from "./Day2"
+import SmartCouter from "./SmartCounter"
+
+import MultField from "./MultField"
+
+
 
 
  export default function App() {
 
   return  (
     <div>
-         <CounterDemo/>
+         <Day2/>
     </div>
     
   )

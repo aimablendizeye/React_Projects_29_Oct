@@ -43,136 +43,138 @@
 //  challenge 2
 
 
-// import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
-// function usePrevious(value) {
-//   const ref = useRef();
+function usePrevious(value) {
+  const ref = useRef();
 
-//   useEffect(() => {
-//     ref.current = value;
-//   }, [value]);
+  useEffect(() => {
+    ref.current = value;
+  }, [value]);
 
-//   return ref.current;
-// }
+  return ref.current;
+}
 
-// export default function Day1() {
-//   const [current, setCurrent] = useState("");
-//   const [changes, setChanges] = useState(0);
-//   const previous = usePrevious(current) ?? "";
+export default function Day1() {
+  const [current, setCurrent] = useState("");
+  const [changes, setChanges] = useState(0);
+  const previous = usePrevious(current) ?? "";
 
-//   function handleChange(e) {
-//     setCurrent(e.target.value);
-//     setChanges(changes + 1);
-//   }
+  function handleChange(e) {
+    setCurrent(e.target.value);
+    setChanges(changes + 1);
+  }
 
-//   let comparison = "-";
-//   if (changes > 0) {
-//     if (current.length > previous.length) comparison = "Longer";
-//     else if (current.length < previous.length) comparison = "Shorter";
-//     else comparison = "Same length";
-//   }
+  let comparison = "-";
+  if (changes > 0) {
+    if (current.length > previous.length) comparison = "Longer";
+    else if (current.length < previous.length) comparison = "Shorter";
+    else comparison = "Same length";
+  }
 
-//   return (
-//     <div>
-//       <input value={current} onChange={handleChange} placeholder="Type here" />
-//       <p>Current: {current || "-"}</p>
-//       <p>Previous: {previous || "-"}</p>
-//       <p>Changes: {changes}</p>
-//       <p>Compared to previous: {comparison}</p>
-//     </div>
-//   );
-// }
+  return (
+    <div>
+      <input value={current} onChange={handleChange} placeholder="Type here" />
+      <p>Current: {current || "-"}</p>
+      <p>Previous: {previous || "-"}</p>
+      <p>Changes: {changes}</p>
+      <p>Compared to previous: {comparison}</p>
+    </div>
+  );
+}
+
+
 
 
 
 // challenge 3 
 
 
-import { useState } from "react";
+// import { useState } from "react";
 
-const emptyProfile = {
-  firstName: "",
-  lastName: "",
-  age: "",
-  email: "",
-};
+// const emptyProfile = {
+//   firstName: "",
+//   lastName: "",
+//   age: "",
+//   email: "",
+// };
 
-export default function Day1() {
-  const [profile, setProfile] = useState(emptyProfile);
-  const [saved, setSaved] = useState(null);
+// export default function Day1() {
+//   const [profile, setProfile] = useState(emptyProfile);
+//   const [saved, setSaved] = useState(null);
 
-  // One handler for all inputs: copy the old object, change only one field
-  function handleChange(e) {
-    setProfile({ ...profile, [e.target.name]: e.target.value });
-  }
+//   // One handler for all inputs: copy the old object, change only one field
+//   function handleChange(e) {
+//     setProfile({ ...profile, [e.target.name]: e.target.value });
+//   }
 
-  function handleReset() {
-    setProfile(emptyProfile);
-  }
+//   function handleReset() {
+//     setProfile(emptyProfile);
+//   }
 
-  function handleSave() {
-    setSaved(profile);
+//   function handleSave() {
+//     setSaved(profile);
     
-  }
+//   }
 
-  // Derived values (no extra state needed)
-  const fullName = `${profile.firstName} ${profile.lastName}`.trim();
-  const isAdult = profile.age !== "" && Number(profile.age) >= 18;
+//   // Derived values (no extra state needed)
+//   const fullName = `${profile.firstName} ${profile.lastName}`.trim();
+//   const isAdult = profile.age !== "" && Number(profile.age) >= 18;
 
-  const lastSaved = saved || emptyProfile;
-  const hasChanged = JSON.stringify(profile) !== JSON.stringify(lastSaved);
+//   const lastSaved = saved || emptyProfile;
+//   const hasChanged = JSON.stringify(profile) !== JSON.stringify(lastSaved);
 
-  return (
-    <div>
-      <input
-        name="firstName"
-        value={profile.firstName}
-        onChange={handleChange}
-        placeholder="First name"
-      />
-      <input
-        name="lastName"
-        value={profile.lastName}
-        onChange={handleChange}
-        placeholder="Last name"
-      />
-      <input
-        name="age"
-        type="number"
-        value={profile.age}
-        onChange={handleChange}
-        placeholder="Age"
-      />
-      <input
-        name="email"
-        type="email"
-        value={profile.email}
-        onChange={handleChange}
-        placeholder="Email"
-      />
+//   return (
+//     <div>
+//       <input
+//         name="firstName"
+//         value={profile.firstName}
+//         onChange={handleChange}
+//         placeholder="First name"
+//       />
+//       <input
+//         name="lastName"
+//         value={profile.lastName}
+//         onChange={handleChange}
+//         placeholder="Last name"
+//       />
+//       <input
+//         name="age"
+//         type="number"
+//         value={profile.age}
+//         onChange={handleChange}
+//         placeholder="Age"
+//       />
+//       <input
+//         name="email"
+//         type="email"
+//         value={profile.email}
+//         onChange={handleChange}
+//         placeholder="Email"
+//       />
 
-      <p>Full name: {fullName || "-"}</p>
-      <p>Adult: {profile.age === "" ? "-" : isAdult ? "Yes" : "No"}</p>
+//       <p>Full name: {fullName || "-"}</p>
+//       <p>Adult: {profile.age === "" ? "-" : isAdult ? "Yes" : "No"}</p>
 
-      <div className="flex gap-3">
-         <button onClick={handleReset}>Reset</button>
-         <button onClick={handleSave} disabled={!hasChanged}>
-         Save
-      </button>
+//       <div className="flex gap-3">
+//          <button onClick={handleReset}>Reset</button>
+//          <button onClick={handleSave} disabled={!hasChanged}>
+//          Save
+//       </button>
 
-      </div>
+//       </div>
 
      
 
-      {saved && (
-        <div>
-          <h3>Saved profile</h3>
-          <p>First name: {saved.firstName}</p>
-          <p>Last name: {saved.lastName}</p>
-          <p>Age: {saved.age}</p>
-          <p>Email: {saved.email}</p>
-        </div>
-      )}
-    </div>
-  );
-}
+//       {saved && (
+//         <div>
+//           <h3>Saved profile</h3>
+//           <p>First name: {saved.firstName}</p>
+//           <p>Last name: {saved.lastName}</p>
+//           <p>Age: {saved.age}</p>
+//           <p>Email: {saved.email}</p>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
