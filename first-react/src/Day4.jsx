@@ -1,76 +1,83 @@
 
 // // challenge 1 : shopping Cart with  siblings 
 
-// import { useState } from "react";
+import { useState } from "react";
 
-// const PRODUCTS = [
-//   { id: 1, name: "Laptop", price: 1000, quantity: 1 },
-//   { id: 2, name: "Mouse", price: 25, quantity: 2 },
-//   { id: 3, name: "Keyboard", price: 50, quantity: 1 },
-//   { id: 4, name: "Monitor", price: 65, quantity: 2 },
-//   { id: 5, name: "Printer", price: 77, quantity: 4}
-// ];
+const PRODUCTS = [
+  { id: 1, name: "Laptop", price: 1000, quantity: 1 },
+  { id: 2, name: "Mouse", price: 25, quantity: 2 },
+  { id: 3, name: "Keyboard", price: 50, quantity: 1 },
+  { id: 4, name: "Monitor", price: 65, quantity: 2 },
+  { id: 5, name: "Printer", price: 77, quantity: 4}
+];
 
-// export default function Day4 () {
+export default function Day4 () {
 
-//  const [selected,setSelected] =useState([])
+ const [selected,setSelected] =useState([])
 
-//   function selecting(product) {
-//   setSelected((prev) =>
-//     prev.some((item) => item.id === product.id)
-//       ? prev.map((item) =>
-//           item.id === product.id
-//             ? { ...item, quantity: item.quantity + 1 }
-//             : item
-//         )
-//       : [...prev, { ...product, quantity: 1 }]
-//   );
-// }
+  function selecting(product) {
+  setSelected((prev) =>
+    prev.some((item) => item.id === product.id)
+      ? prev.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        )
+      : [...prev, { ...product, quantity: 1 }]
+  );
+}
 
-// function deleting (index) {
-//     setSelected(prev => prev.filter((item) => item.id !==index) )
+function deleting (index) {
+    setSelected(prev => prev.filter((item) => item.id !==index) )
 
-// }
-// let total = 0
-// for (let item of selected) {
-//     total = total + item.price * item.quantity
-// }
+}
+let totalAmount = 0
+for (let item of selected) {
+    totalAmount = totalAmount + item.price * item.quantity
+}
 
+let totalQuantity = 0;
 
-//     return (
-//         <div className="min-h-screen flex flex-col justify-center items-center">
-//             {PRODUCTS.map((product) => 
-//             <ol className="">
-//                 <li key={product.id} className="flex gap-2 mb-3">
-//                     <p>{product.name} - ${product.price}</p>
-//                     <button 
-//                     className="bg-orange-300 w-fit rounded py-1 px-2"
-//                     onClick={() => selecting(product)} 
-//                     >Add To Cart</button>
+for (let unit of selected) {
+    totalQuantity = totalQuantity + unit.quantity;
+}
 
 
-//                 </li>
-//             </ol>
-//             )}
+    return (
+        <div className="min-h-screen flex flex-col justify-center items-center">
+            {PRODUCTS.map((product) => 
+            <ol className="">
+                <li key={product.id} className="flex gap-2 mb-3">
+                    <p>{product.name} - ${product.price}</p>
+                    <button 
+                    className="bg-orange-300 w-fit rounded py-1 px-2"
+                    onClick={() => selecting(product)} 
+                    >Add To Cart</button>
+
+
+                </li>
+            </ol>
+            )}
  
-//              <p>Selected Items </p>
+             <p>Selected Items </p>
 
-//             {selected.map((item) => 
-//                <li key={item.id} className="flex gap-2 mb-2">
-//                  {item.name} - ${item.price} ,  Quantity:{item.quantity}
+            {selected.map((item) => 
+               <li key={item.id} className="flex gap-2 mb-2">
+                 {item.name} - ${item.price} ,  Quantity:{item.quantity}
                  
-//                  <button 
-//                     className="bg-orange-300 w-fit rounded py-1 px-2"
-//                     onClick={() => deleting(item.id)} 
-//                     >Delete</button></li>
-//             )}
+                 <button 
+                    className="bg-orange-300 w-fit rounded py-1 px-2"
+                    onClick={() => deleting(item.id)} 
+                    >Delete</button></li>
+            )}
+            <p className="font-bold text-lg">Total Quantity : {totalQuantity} items</p>
+            <p className="font-bold text-2xl">Total Amount : ${totalAmount}</p>
 
-//             <p className="font-bold text-3xl">Total Amount : ${total}</p>
 
 
-//         </div>
-//     )
-// }
+        </div>
+    )
+}
 
 
 

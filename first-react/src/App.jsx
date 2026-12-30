@@ -17,7 +17,7 @@ import BirthDay4 from "./BirthyDay4"
 import Greeting from "./Greeting"
 import Counter from "./Counter" 
 import Challenge7 from "./Challenge7"
-import Day2 from "./Day2"
+import Day4 from "./Day4"
 import SmartCouter from "./SmartCounter"
 
 import MultField from "./MultField"
@@ -29,7 +29,7 @@ import MultField from "./MultField"
 
   return  (
     <div>
-         <Day2/>
+         <Day4/>
     </div>
     
   )
